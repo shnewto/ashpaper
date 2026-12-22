@@ -1,4 +1,4 @@
-use program::Rule;
+use crate::program::Rule;
 use std::fmt;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -9,7 +9,7 @@ pub enum Error {
 }
 
 impl fmt::Display for Error {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match *self {
             Error::ParseError(ref s) => write!(f, "{}", s),
             Error::InputError(ref s) => write!(f, "{}", s),
@@ -48,7 +48,7 @@ mod tests {
     #[test]
     fn io_err() {
         let err_str = "IO Errored!";
-        let error = std::io::Error::new(std::io::ErrorKind::Other, err_str);
+        let error = std::io::Error::other(err_str);
 
         assert_eq!(err_str.to_string(), format!("{}", Error::from(error)));
     }

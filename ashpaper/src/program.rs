@@ -1,10 +1,7 @@
-extern crate log;
-extern crate pest;
-
-use error::Error;
+use crate::error::Error;
 use pest::Parser;
+use pest_derive::Parser;
 use std::io::{self, BufRead};
-use wordsworth;
 
 type Instructions<'a> = pest::iterators::Pair<'a, Rule>;
 
@@ -95,9 +92,8 @@ impl Memory {
     }
 }
 
-fn parse(line: &str) -> Result<Instructions, Error> {
-    AshPaper::parse(Rule::program, line)
-        .map_err(|e| e)?
+fn parse(line: &str) -> Result<Instructions<'_>, Error> {
+    AshPaper::parse(Rule::program, line)?
         .next()
         .ok_or_else(|| Error::ProgramError("No instructions to execute.".to_string()))
 }
@@ -133,7 +129,7 @@ pub fn execute(program: &str) -> Result<String, Error> {
             match instruction.as_rule() {
                 Rule::goto => {
                     if mem.get_active() > syllables {
-                        instruction_pointer = ((mem.get_inactive().abs() as u64)
+                        instruction_pointer = (mem.get_inactive().unsigned_abs()
                             % (instructions.len() as u64))
                             as usize;
                         continue 'outer;
@@ -149,7 +145,7 @@ pub fn execute(program: &str) -> Result<String, Error> {
                     mem.add();
                 }
                 Rule::print_char => {
-                    let printable = (mem.get_active().abs() as u64 % u64::from(std::u8::MAX)) as u8;
+                    let printable = (mem.get_active().unsigned_abs() % u64::from(u8::MAX)) as u8;
                     output = format!("{}{}", output, printable as char);
                 }
                 Rule::print_value => {
@@ -197,7 +193,7 @@ mod tests {
         let res = parse(program)
             .unwrap()
             .into_inner()
-            .nth(0)
+            .next()
             .unwrap()
             .as_rule();
         assert_eq!(res, rule)
@@ -455,7 +451,7 @@ how lovely can it be?
     #[test]
     fn logging() {
         // everything should work as expected if logging is enabled.
-        std::env::set_var("RUST_LOG", "info");
+        log::set_max_level(log::LevelFilter::Info);
         factorial();
     }
 }

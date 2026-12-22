@@ -50,8 +50,6 @@ how lovely can it be?
 ```
 Using this library, you can run it with a program that looked like this:
 ```rust
-extern crate ashpaper;
-
 use std::fs;
 
 pub fn main() {

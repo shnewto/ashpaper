@@ -5,9 +5,10 @@ description = "Rust Inpterpreter for Esopo language AshPaper conceived by Willia
 authors = ["Shea Newton <shnewto@gmail.com>", "@CrockAgile"]
 
 version = "0.3.0"
+edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 
-homepage = "https://github.com/shnewto/ashpaper"
 repository = "https://github.com/shnewto/ashpaper"
 readme = "../README.md"
 
@@ -18,7 +19,7 @@ name = "ashpaper"
 path = "src/lib.rs"
 
 [dependencies]
-wordsworth = "^0.1.0"
-pest = "2.1.2"
-pest_derive = "2.1.0"
-log = "0.4"
+wordsworth = "0.1.1"
+pest = "2.9.7"
+pest_derive = "2.9.7"
+log = "0.4.35"
