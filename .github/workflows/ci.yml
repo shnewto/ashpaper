@@ -11,16 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout repo
-        uses: actions/checkout@v1
+        uses: actions/checkout@v7
 
       - name: install stable toolchain
-        uses: actions-rs/toolchain@v1
+        uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: stable
-          override: true
-
-      - name: install rustfmt
-        run: rustup component add rustfmt
+          components: rustfmt
 
       - name: rustfmt check
         run: cargo fmt --all -- --check
@@ -30,16 +26,11 @@ jobs:
     needs: [format]
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
       - name: toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          override: true
+        uses: dtolnay/rust-toolchain@stable
       - name: cargo test
-        uses: actions-rs/cargo@v1
-        with:
-          command: test
+        run: cargo test
       - name: on poem
         run: cargo run ashpaper-bin/poems/lovely-poem.eso
 
@@ -48,16 +39,11 @@ jobs:
     needs: [format]
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
       - name: toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: nightly
-          override: true
+        uses: dtolnay/rust-toolchain@nightly
       - name: cargo test
-        uses: actions-rs/cargo@v1
-        with:
-          command: test
+        run: cargo test
       - name: on poem
         run: cargo run ashpaper-bin/poems/lovely-poem.eso
 
@@ -66,16 +52,11 @@ jobs:
     needs: [format]
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
       - name: toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          override: true
+        uses: dtolnay/rust-toolchain@stable
       - name: cargo test
-        uses: actions-rs/cargo@v1
-        with:
-          command: test
+        run: cargo test
       - name: on poem
         run: cargo run ashpaper-bin/poems/lovely-poem.eso
 
@@ -84,16 +65,11 @@ jobs:
     needs: [format]
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
       - name: toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: nightly
-          override: true
+        uses: dtolnay/rust-toolchain@nightly
       - name: cargo test
-        uses: actions-rs/cargo@v1
-        with:
-          command: test
+        run: cargo test
       - name: on poem
         run: cargo run ashpaper-bin/poems/lovely-poem.eso
 
@@ -102,25 +78,24 @@ jobs:
     needs: [format]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
       - name: toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          override: true
+        uses: dtolnay/rust-toolchain@stable
       - name: cargo test
-        uses: actions-rs/cargo@v1
+        run: cargo test
+      - name: install cargo-tarpaulin
+        uses: taiki-e/install-action@v2
         with:
-          command: test
+          tool: cargo-tarpaulin
       - name: run cargo-tarpaulin
-        uses: actions-rs/tarpaulin@v0.1
-        with:
-          version: '0.16.0'
-          args: '-- --test-threads 1'
+        run: cargo tarpaulin --out Xml -- --test-threads 1
       - name: upload to codecov.io
-        uses: codecov/codecov-action@v1
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: cobertura.xml
       - name: archive code coverage results
-        uses: actions/upload-artifact@v1
+        uses: actions/upload-artifact@v7
         with:
           name: code-coverage-report
           path: cobertura.xml
@@ -130,15 +105,10 @@ jobs:
     needs: [format]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
       - name: toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: nightly
-          override: true
+        uses: dtolnay/rust-toolchain@nightly
       - name: cargo test
-        uses: actions-rs/cargo@v1
-        with:
-          command: test
+        run: cargo test
       - name: on poem
         run: cargo run ashpaper-bin/poems/lovely-poem.eso

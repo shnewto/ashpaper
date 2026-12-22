@@ -5,9 +5,10 @@ description = "CLI for ashpaper, an inpterpreter for Esopo language AshPaper con
 authors = ["Shea Newton <shnewto@gmail.com>"]
 
 version = "0.2.1"
+edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 
-homepage = "https://github.com/shnewto/ashpaper"
 repository = "https://github.com/shnewto/ashpaper"
 readme = "README.md"
 
@@ -19,6 +20,9 @@ path = "src/main.rs"
 
 [dependencies]
 ashpaper = { path = "../ashpaper", version = "0.3.0" }
-clap = { version = "3.0.5", features = ["cargo"] }
-log = "0.4.0"
-env_logger = "0.9.0"
+clap = { version = "4.6.10", features = ["cargo"] }
+log = "0.4.35"
+env_logger = "0.11.13"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(tarpaulin_include)'] }

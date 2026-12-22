@@ -15,4 +15,7 @@ updates:
     directory: "/ashpaper-bin" # Location of package manifests
     schedule:
       interval: "daily"
-
+  - package-ecosystem: "github-actions"
+    directory: "/" # Covers .github/workflows
+    schedule:
+      interval: "daily"
