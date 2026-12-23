@@ -70,5 +70,18 @@ re/cur                                              |  2   |  2   | [24]
 poem or a calculator or nothing                     |  10  |  24  | []
 how lovely can it be?                               |  10  |  24  | []
 ```
+
+## A four-line example: Window at Dusk
+
+From the repository root, run:
+
+```bash
+cargo run -- ashpaper-bin/poems/window-at-dusk.eso
+```
+
+The first line puts its four syllables in `r0`. Indenting the second line puts its
+three syllables in `r1`. The capital at the start of the third line multiplies
+the two counts into `r0`, and the final period prints `12`.
+
 ## Issues
 This project is really bare bones atm, if you find something broken, please raise an issue :heart: :heart:
