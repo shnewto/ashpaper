@@ -38,7 +38,10 @@
 //! ```
 
 use clap::Command;
+use clap::builder::{PathBufValueParser, TypedValueParser};
+use std::ffi::OsStr;
 use std::fs;
+use std::path::PathBuf;
 
 #[cfg(not(tarpaulin_include))]
 pub fn main() {
@@ -46,12 +49,20 @@ pub fn main() {
         .version(clap::crate_version!())
         .author(clap::crate_authors!())
         .about("An AshPaper interpreter that executes poetry!")
-        .arg(clap::arg!(<INPUT>    "'.eso file to compile'"))
+        .arg(clap::arg!(<INPUT> "An .eso file to compile").value_parser(
+            PathBufValueParser::new().try_map(|path| {
+                if path.extension() == Some(OsStr::new("eso")) {
+                    Ok(path)
+                } else {
+                    Err("expected a .eso file")
+                }
+            }),
+        ))
         .get_matches();
 
     env_logger::init();
 
-    let fname = matches.get_one::<String>("INPUT").unwrap();
+    let fname = matches.get_one::<PathBuf>("INPUT").unwrap();
     let contents = fs::read_to_string(fname).expect("Something went wrong reading input file!");
 
     match ashpaper::program::execute(&contents) {
