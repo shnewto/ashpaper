@@ -91,7 +91,7 @@ end = _{ whitespace* ~ EOI }
 character = _{ ASCII_ALPHANUMERIC | "." | "_" | "/" }
 any_not_character = _{ !character ~ any }
 
-uppercase_letter = _{ UPPERCASE_LETTER }
+uppercase_letter = _{ ASCII_ALPHA_UPPER }
 
 whitespace = _{ " " | "\t" }
 any = _{ ANY }

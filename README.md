@@ -27,6 +27,8 @@ Here are the instructions at your disposal (in order that they get precedence):
 - _Blank line_: no-op.
 - _Everything else_: Store number of syllables in the line to the active register.
 
+Poems can contain UTF-8 text. Only `A` through `Z` trigger the capital-letter rules.
+When counting syllables, the interpreter treats non-ASCII characters as spaces.
 
 Let's take this poem in a file called `lovely-poem.eso`. This poem-program (poegram‽) calculates factorials and input in the number of syllables in the title. (I learned a lot from reading the poem "other woodwork" by William Hicks)
 ```txt
