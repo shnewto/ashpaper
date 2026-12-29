@@ -98,6 +98,17 @@ fn parse(line: &str) -> Result<Instructions<'_>, Error> {
         .ok_or_else(|| Error::ProgramError("No instructions to execute.".to_string()))
 }
 
+fn count_syllables(line: &str) -> i64 {
+    if line.is_ascii() {
+        return i64::from(wordsworth::syllable_counter(line));
+    }
+
+    // wordsworth slices the last two bytes, which can split a UTF-8 character.
+    // Keep adjacent vowels separated without changing the text we parse or log.
+    let ascii = line.replace(|c: char| !c.is_ascii(), " ");
+    i64::from(wordsworth::syllable_counter(&ascii))
+}
+
 pub fn execute(program: &str) -> Result<String, Error> {
     let cursor = io::Cursor::new(program);
     let lines = cursor.lines().collect::<Result<Vec<_>, _>>()?;
@@ -123,7 +134,7 @@ pub fn execute(program: &str) -> Result<String, Error> {
     log::info!("{:-<51} | {:-^4} | {:-^4} | {:-^7}", "", "", "", "");
 
     'outer: while let Some(instruction) = instructions.get(instruction_pointer) {
-        let syllables = i64::from(wordsworth::syllable_counter(instruction.as_str()));
+        let syllables = count_syllables(instruction.as_str());
 
         for instruction in instruction.clone().into_inner() {
             match instruction.as_rule() {
@@ -378,6 +389,19 @@ mod tests {
         instruction = " -";
         check_instruction(Rule::push, instruction);
         assert!(execute(instruction).is_ok());
+    }
+
+    #[test]
+    fn non_ascii_syllables() {
+        assert_eq!(execute("café\n.").unwrap(), "1");
+        assert_eq!(execute("雪\n.").unwrap(), "0");
+        assert_eq!(execute("a🪶a\n.").unwrap(), "2");
+    }
+
+    #[test]
+    fn non_ascii_instructions() {
+        assert_eq!(execute("cat\n雪.\n.🪶").unwrap(), "11");
+        assert_eq!(execute("cat\nÉlan.\nxΩxy.").unwrap(), "11");
     }
 
     #[test]
