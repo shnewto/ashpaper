@@ -4,7 +4,7 @@ description = "CLI for ashpaper, an inpterpreter for Esopo language AshPaper con
 
 authors = ["Shea Newton <shnewto@gmail.com>"]
 
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT"
