@@ -17,6 +17,7 @@ keywords = ["esolang", "esopo", "poetry", "interpreter", "cli"]
 [[bin]]
 name = "ashpaper"
 path = "src/main.rs"
+doc = false
 
 [dependencies]
 ashpaper = { path = "../ashpaper", version = "0.5.0" }
